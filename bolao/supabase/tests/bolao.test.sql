@@ -68,7 +68,7 @@ update matches set kickoff = now() + interval '9 days';
 update app_users set role = 'admin';
 update participants set name = 'Hacker';
 reset role;
-select is((select count(*)::int from matches where kickoff > now()+interval '8 days'),0,'participante não altera jogo');
+select is((select count(*)::int from matches where season_id='00000000-0000-0000-0000-0000000000c0' and kickoff > now()+interval '8 days'),0,'participante não altera jogo');
 select is((select count(*)::int from app_users where role='admin'),1,'participante não se promove a admin');
 select is((select count(*)::int from participants where name='Hacker'),0,'participante não altera cadastros');
 set local role authenticated;

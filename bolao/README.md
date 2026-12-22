@@ -8,6 +8,7 @@ App de palpites do Brasileirão Série A 2027. Next.js 16 + Supabase (Auth, Post
 1. **Supabase**: crie um projeto novo. No SQL Editor, rode em ordem:
    - `supabase/migrations/20261222000001_schema.sql`
    - `supabase/migrations/20261222000002_temporada_2027.sql`
+   - `supabase/migrations/20261222000003_tabela_oficial.sql` (os 380 jogos e os escudos)
 2. **Bloqueie o autocadastro**: Authentication → Sign In / Providers → desligue *Allow new users to sign up*.
    (Mesmo que alguém crie conta, o RLS não mostra nada a quem não foi cadastrado pelo admin.)
 3. **Primeiro administrador**: Authentication → Users → *Add user*, com *Auto Confirm User*. Depois rode
@@ -15,8 +16,9 @@ App de palpites do Brasileirão Série A 2027. Next.js 16 + Supabase (Auth, Post
 4. **Vercel**: importe o repositório com *Root Directory* = `bolao` e defina as variáveis de `.env.example`.
    `SUPABASE_SERVICE_ROLE_KEY` é secreta e só roda no servidor.
 5. **No app**, em Administração:
-   - *Temporada* → importe a tabela de jogos e programe a abertura das rodadas;
-   - *Participantes* → cadastre as pessoas (login + senha inicial).
+   - *Participantes* → cadastre as pessoas (login + senha inicial);
+   - *Temporada* → os 380 jogos já vêm cadastrados, com palpites abrindo 7 dias antes de cada rodada. Ajuste se quiser.
+   - *Clubes* → envie o escudo do Vila Nova (os outros 19 já vêm; ele usa um brasão de cores até lá).
 
 ### Formato da tabela
 

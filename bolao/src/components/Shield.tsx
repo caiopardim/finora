@@ -1,10 +1,16 @@
+'use client';
+import { useEffect, useRef, useState } from 'react';
 import type { Club } from '@/lib/types';
 
-/** Escudo: imagem cadastrada pelo admin ou, na falta dela, um brasão com as cores e a sigla do clube. */
+/** Escudo: imagem cadastrada pelo admin ou, na falta dela (ou se o link cair), um brasão com as cores e a sigla do clube. */
 export function Shield({ club, size = 48 }: { club: Club; size?: number }) {
-  if (club.crest_url) {
+  const [broken, setBroken] = useState<string | null>(null);
+  const img = useRef<HTMLImageElement>(null);
+  // A imagem pode falhar antes da hidratação, quando onError ainda não existe.
+  useEffect(() => { const i = img.current; if (i?.complete && !i.naturalWidth) setBroken(club.crest_url); }, [club.crest_url]);
+  if (club.crest_url && broken !== club.crest_url) {
     // eslint-disable-next-line @next/next/no-img-element
-    return <img src={club.crest_url} alt="" width={size} height={size} className="shrink-0 object-contain" style={{ width: size, height: size }} />;
+    return <img ref={img} src={club.crest_url} onError={() => setBroken(club.crest_url)} referrerPolicy="no-referrer" alt="" width={size} height={size} className="shrink-0 object-contain" style={{ width: size, height: size }} />;
   }
   const id = `s-${club.abbr}`;
   const { color1: a, color2: b, pattern: p } = club;
