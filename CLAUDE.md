@@ -29,6 +29,7 @@ agente de IA interpreta e organiza tudo.
 - `backend/` — NestJS. Módulos em `src/modules/`: `whatsapp` (agente), `transactions`, `users`, `categories`, `goals`, `bills`, `reports`, `appointments`, `shopping-lists`.
 - `frontend/` — Next.js. Páginas em `src/app/dashboard/`; componentes em `src/components/ui/`; libs em `src/lib/`.
 - `supabase/migrations/` — schema SQL com RLS. Também `audit_rls.sql` e `fix_rls.sql` (auditoria de segurança).
+- `bolao/` — app **independente** (Bolão Brasileirão 2027): Next.js 16 + Supabase próprio, sem o backend NestJS. Tem README, migrations e testes próprios; não compartilha nada com o Finora.
 - `SETUP.md` — guia de setup passo a passo (env vars, contas externas).
 
 ## Como rodar / testar / buildar

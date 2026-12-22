@@ -1,0 +1,29 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+body { @apply bg-noite font-sans text-white antialiased; }
+/* Listras de corte do gramado, só no topo */
+.gramado { background: linear-gradient(180deg, transparent 40%, #08110d), repeating-linear-gradient(90deg, #0f2a1b 0 72px, #0c2216 72px 144px); }
+:focus-visible { outline: 2px solid #f5c542; outline-offset: 2px; }
+input[type='number']::-webkit-inner-spin-button, input[type='number']::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+input[type='number'] { -moz-appearance: textfield; appearance: textfield; }
+
+@layer components {
+  .card { @apply rounded-2xl border border-linha bg-campo p-4 sm:p-5; }
+  .titulo { @apply font-placar text-3xl font-bold leading-none sm:text-4xl; }
+  .subtitulo { @apply font-placar text-xl font-semibold leading-tight; }
+  .btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-verde { @apply btn bg-verde text-noite hover:bg-[#4ade88]; }
+  .btn-borda { @apply btn border border-linha bg-relva hover:border-verde; }
+  .btn-perigo { @apply btn border border-red-400/40 text-red-300 hover:bg-red-400/10; }
+  .campo { @apply min-h-11 w-full rounded-xl border border-linha bg-noite px-3 text-base text-white placeholder:text-nevoa/60; }
+  .rotulo { @apply mb-1 block text-sm font-medium text-nevoa; }
+  .selo { @apply inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-semibold; }
+  .num { @apply font-placar font-bold tabular-nums; }
+}
+
+@keyframes papel { from { transform: translateY(-10vh) rotate(0); opacity: 1; } to { transform: translateY(70vh) rotate(540deg); opacity: 0; } }
+.papel { animation: papel 4s ease-in forwards; }
+@media (prefers-reduced-motion: reduce) { .papel { display: none; } * { transition: none !important; } }
