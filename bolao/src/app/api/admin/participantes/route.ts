@@ -33,7 +33,7 @@ export async function POST(req: Request) {
   const name = String(body.name ?? '').trim(); const login = normalizeLogin(String(body.login ?? '')); const password = String(body.password ?? '');
   const isAdmin = body.admin === true; const plays = body.plays !== false;
   if (name.length < 2 || name.length > 80) return fail('Informe um nome de 2 a 80 caracteres');
-  if (!isValidLogin(login)) return fail('Login inválido. Use letras minúsculas, números, ponto, hífen ou sublinhado (mínimo 3)');
+  if (!isValidLogin(login)) return fail('Informe um email válido ou um login com letras minúsculas, números, ponto, hífen ou sublinhado (mínimo 3)');
   if (password.length < MIN_PASSWORD) return fail(`A senha precisa de ao menos ${MIN_PASSWORD} caracteres`);
   if (!isAdmin && !plays) return fail('A conta precisa ser participante, administradora ou ambas');
 
@@ -63,7 +63,7 @@ export async function PATCH(req: Request) {
   }
   if (typeof body.login === 'string') {
     const login = normalizeLogin(body.login);
-    if (!isValidLogin(login)) return fail('Login inválido');
+    if (!isValidLogin(login)) return fail('Email ou login inválido');
     const { data: old } = await db.from('app_users').select('login').eq('id', id).single();
     const r = await db.from('app_users').update({ login }).eq('id', id);
     if (r.error) return fail(dbMsg(r.error));

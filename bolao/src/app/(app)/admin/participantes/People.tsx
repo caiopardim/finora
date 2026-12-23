@@ -19,14 +19,14 @@ export function People({ people, myId }: { people: Person[]; myId: string }) {
   const { busy, run, note } = useAction(); const [open, setOpen] = useState<string | null>(null);
   async function create(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault(); const form = e.currentTarget; const f = new FormData(form);
-    if (await run(() => api('POST', { name: f.get('name'), login: f.get('login'), password: f.get('password'), admin: f.get('admin') === 'on', plays: f.get('plays') === 'on' }), `${f.get('name')} cadastrado(a). Envie o login e a senha para a pessoa.`)) form.reset();
+    if (await run(() => api('POST', { name: f.get('name'), login: f.get('login'), password: f.get('password'), admin: f.get('admin') === 'on', plays: f.get('plays') === 'on' }), `${f.get('name')} cadastrado(a). Envie o email (ou login) e a senha para a pessoa.`)) form.reset();
   }
   return (
     <div className="space-y-5">
       <form onSubmit={create} className="card space-y-3"><h2 className="subtitulo">Cadastrar participante</h2>
         <div className="grid gap-3 sm:grid-cols-3">
           <div><label className="rotulo" htmlFor="n">Nome</label><input id="n" name="name" className="campo" required minLength={2} maxLength={80} autoComplete="off" /></div>
-          <div><label className="rotulo" htmlFor="l">Login</label><input id="l" name="login" className="campo" required autoCapitalize="none" autoComplete="off" placeholder="ex.: joao.silva" /></div>
+          <div><label className="rotulo" htmlFor="l">Email ou login</label><input id="l" name="login" className="campo" required autoCapitalize="none" autoComplete="off" placeholder="ex.: joao@gmail.com" /></div>
           <div><label className="rotulo" htmlFor="s">Senha inicial</label><input id="s" name="password" className="campo" required minLength={MIN_PASSWORD} autoComplete="off" /></div></div>
         <div className="flex flex-wrap gap-x-6 gap-y-1"><Check name="plays" defaultChecked>Disputa o bolão</Check><Check name="admin">É administrador</Check></div>
         {note}<button className="btn-verde" disabled={busy}>Cadastrar</button></form>
@@ -51,7 +51,7 @@ function Edit({ p, self }: { p: Person; self: boolean }) {
       <form className="flex items-end gap-2" onSubmit={submit((f) => { const name = String(f.get('v')).trim(); run((db) => p.participant ? db.from('participants').update({ name }).eq('id', p.participant.id) : db.from('participants').insert({ user_id: p.id, name }), p.participant ? 'Nome salvo' : 'Agora disputa o bolão'); })}>
         <div className="flex-1"><label className="rotulo" htmlFor={`n${p.id}`}>Nome</label><input id={`n${p.id}`} name="v" className="campo" defaultValue={p.participant?.name} required minLength={2} maxLength={80} /></div><button className="btn-borda" disabled={busy}>{p.participant ? 'Salvar' : 'Incluir no bolão'}</button></form>
       <form className="flex items-end gap-2" onSubmit={submit((f) => run(() => api('PATCH', { userId: p.id, login: f.get('v') }), 'Login alterado'))}>
-        <div className="flex-1"><label className="rotulo" htmlFor={`l${p.id}`}>Login</label><input id={`l${p.id}`} name="v" className="campo" defaultValue={p.login} autoCapitalize="none" required /></div><button className="btn-borda" disabled={busy}>Salvar</button></form>
+        <div className="flex-1"><label className="rotulo" htmlFor={`l${p.id}`}>Email ou login</label><input id={`l${p.id}`} name="v" className="campo" defaultValue={p.login} autoCapitalize="none" required /></div><button className="btn-borda" disabled={busy}>Salvar</button></form>
       <form className="flex items-end gap-2" onSubmit={submit((f) => run(() => api('PATCH', { userId: p.id, password: f.get('v') }), 'Senha alterada. Envie a nova senha para a pessoa.'))}>
         <div className="flex-1"><label className="rotulo" htmlFor={`s${p.id}`}>Nova senha</label><input id={`s${p.id}`} name="v" className="campo" minLength={MIN_PASSWORD} autoComplete="off" required /></div><button className="btn-borda" disabled={busy}>Trocar</button></form>
       <div className="flex flex-wrap items-start gap-2">
